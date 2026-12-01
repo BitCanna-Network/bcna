@@ -8,7 +8,7 @@
 
 BitCanna Network provides a decentralized payment network, supply chain and trust network for the legal cannabis industry by utilizing the BCNA coin.
 
-> [Current version (v5.0.0)](https://github.com/BitCannaGlobal/bcna/releases/tag/v5.0.0) of our development uses Cosmos SDK v0.53.8 & CometBFT v0.38.26 & IBC-go v10.4.0
+> [Current version (v5.0.1)](https://github.com/BitCannaGlobal/bcna/releases/tag/v5.0.1) of our development uses Cosmos SDK v0.53.8 & CometBFT v0.38.26 & IBC-go v10.4.0
 
 These docs at Github are chain related. For more information about our coin, partners and roadmap visit:
 * Our website: https://www.bitcanna.network
@@ -46,9 +46,9 @@ Here are the minimal hardware configs required for running a validator/sentry no
 | 25th Jan 2024 16.35h CET    | 12.288.420   | [v3.0.2](https://github.com/BitCannaGlobal/bcna/releases/download/v3.0.2/bcna_linux_amd64.tar.gz)   |  [Link](https://github.com/BitCannaGlobal/bcna/releases/tag/v3.0.2) | [Doc](https://github.com/BitCannaGlobal/bcna/blob/main/last_upgrade.md) |
 | 10th May 2024 16.55h CET    | 13.846.420   | [v3.1.0](https://github.com/BitCannaGlobal/bcna/releases/download/v3.1.0/bcna_linux_amd64.tar.gz)   |  [Link](https://github.com/BitCannaGlobal/bcna/releases/tag/v3.1.0) | [Doc](https://github.com/BitCannaGlobal/bcna/blob/main/last_upgrade.md) |
 | 25th Nov 2024 17.20h CET    | 16.782.000   | [v4.0.1](https://github.com/BitCannaGlobal/bcna/releases/download/v4.0.1/bcnad_linux_amd64.tar.gz)   |  [Link](https://github.com/BitCannaGlobal/bcna/releases/tag/v4.0.1) | [Doc](https://github.com/BitCannaGlobal/bcna/blob/main/last_upgrade.md) |
-| 27th Nov 2026 16.00h UTC    | 27.890.114   | [v5.0.9](https://github.com/BitCannaGlobal/bcna/releases/download/v5.0.0/bcnad_linux_amd64.tar.gz)   |  [Link](https://github.com/BitCannaGlobal/bcna/releases/tag/v5.0.0) | [Doc](https://github.com/BitCannaGlobal/bcna/blob/main/last_upgrade.md) |
+| 27th Nov 2026 16.00h UTC    | 27.890.114   | [v5.0.1](https://github.com/BitCannaGlobal/bcna/releases/download/v5.0.1/bcnad_linux_amd64.tar.gz)   |  [Link](https://github.com/BitCannaGlobal/bcna/releases/tag/v5.0.1) | [Doc](https://github.com/BitCannaGlobal/bcna/blob/main/last_upgrade.md) |
 
-> Current version: https://github.com/BitCannaGlobal/bcna/releases/tag/v4.0.2
+> Current version: https://github.com/BitCannaGlobal/bcna/releases/tag/v5.0.1
 
 # How to join `bitcanna-1` chain
 > Tip: At the end of this doc, you will find links with important info
