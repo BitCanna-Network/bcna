@@ -3,6 +3,7 @@ package cmd
 import (
 	"bufio"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"math/rand"
@@ -469,7 +470,7 @@ func collectGenFiles(
 	return nil
 }
 
-func copyFile(src, dstDir string) (int64, error) {
+func copyFile(src, dstDir string) (bytesCopied int64, err error) {
 	// Extract the file name from the source path
 	fileName := filepath.Base(src)
 
@@ -481,17 +482,21 @@ func copyFile(src, dstDir string) (int64, error) {
 	if err != nil {
 		return 0, err
 	}
-	defer sourceFile.Close()
+	defer func() {
+		err = errors.Join(err, sourceFile.Close())
+	}()
 
 	// Create the destination file
 	destinationFile, err := os.Create(dst)
 	if err != nil {
 		return 0, err
 	}
-	defer destinationFile.Close()
+	defer func() {
+		err = errors.Join(err, destinationFile.Close())
+	}()
 
 	// Copy content from the source file to the destination file
-	bytesCopied, err := io.Copy(destinationFile, sourceFile)
+	bytesCopied, err = io.Copy(destinationFile, sourceFile)
 	if err != nil {
 		return 0, err
 	}

@@ -120,7 +120,7 @@ func initAppForTestnet(app *app.App, args valArgs) *app.App {
 	for ; iterator.Valid(); iterator.Next() {
 		stakingStore.Delete(iterator.Key())
 	}
-	iterator.Close()
+	handleErr(iterator.Close())
 
 	// Remove all validators from last validators store
 	iterator, err = app.StakingKeeper.LastValidatorsIterator(ctx)
@@ -129,21 +129,21 @@ func initAppForTestnet(app *app.App, args valArgs) *app.App {
 	for ; iterator.Valid(); iterator.Next() {
 		stakingStore.Delete(iterator.Key())
 	}
-	iterator.Close()
+	handleErr(iterator.Close())
 
 	// Remove all validators from validators store
 	iterator = stakingStore.Iterator(stakingtypes.ValidatorsKey, storetypes.PrefixEndBytes(stakingtypes.ValidatorsKey))
 	for ; iterator.Valid(); iterator.Next() {
 		stakingStore.Delete(iterator.Key())
 	}
-	iterator.Close()
+	handleErr(iterator.Close())
 
 	// Remove all validators from unbonding queue
 	iterator = stakingStore.Iterator(stakingtypes.ValidatorQueueKey, storetypes.PrefixEndBytes(stakingtypes.ValidatorQueueKey))
 	for ; iterator.Valid(); iterator.Next() {
 		stakingStore.Delete(iterator.Key())
 	}
-	iterator.Close()
+	handleErr(iterator.Close())
 
 	// Add our validator to power and last validators store
 	handleErr(app.StakingKeeper.SetValidator(ctx, newVal))
@@ -239,7 +239,9 @@ func getCommandArgs(appOpts servertypes.AppOptions) (valArgs, error) {
 // handleErr prints the error and exits the program if the error is not nil
 func handleErr(err error) {
 	if err != nil {
-		fmt.Fprintln(os.Stderr, err.Error())
+		if _, writeErr := fmt.Fprintln(os.Stderr, err.Error()); writeErr != nil {
+			panic(errors.Join(err, writeErr))
+		}
 		os.Exit(1)
 	}
 }
