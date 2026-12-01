@@ -10,7 +10,7 @@ import (
 	"github.com/cosmos/cosmos-sdk/types/module"
 )
 
-const UpgradeName = "v050-to-v053"
+const UpgradeName = "v053-to-v055"
 
 func (app *App) RegisterUpgradeHandlers() {
 	app.UpgradeKeeper.SetUpgradeHandler(
@@ -18,10 +18,10 @@ func (app *App) RegisterUpgradeHandlers() {
 		func(ctx context.Context, _ upgradetypes.Plan, fromVM module.VersionMap) (module.VersionMap, error) {
 			sdk.UnwrapSDKContext(ctx).Logger().Info("running upgrade", "name", UpgradeName)
 
-			// Clean VersionMap from modules that aren't in the new ModuleManager.
-			for _, name := range []string{"wasm", "ibcwasm", "capability", "feeibc"} {
-				delete(fromVM, name)
-			}
+			// // Clean VersionMap from modules that aren't in the new ModuleManager. This is for v053 to v055 upgrade, where we removed some modules. If we don't do this, the migration will fail because the module is not found in the new ModuleManager.
+			// for _, name := range []string{"wasm", "ibcwasm", "capability", "feeibc"} {
+			// 	delete(fromVM, name)
+			// }
 
 			return app.ModuleManager.RunMigrations(ctx, app.Configurator(), fromVM)
 		},
@@ -35,14 +35,14 @@ func (app *App) RegisterUpgradeHandlers() {
 	if upgradeInfo.Name == UpgradeName && !app.UpgradeKeeper.IsSkipHeight(upgradeInfo.Height) {
 		storeUpgrades := storetypes.StoreUpgrades{
 			Deleted: []string{
-				"wasm",       // CosmWasm
-				"ibcwasm",    // solo si usabas el light client 08-wasm
-				"capability", // not needed in ibc-go v10
-				"feeibc",     // remove ibc fee middleware (29-fee)
+				"circuit",
+				"group",
+				"nft",
+				"protocolpool",
 			},
-			Added: []string{
-				"epochs", // New epoch module
-			},
+			// Added: []string{
+			// 	"epochs", // New epoch module
+			// },
 		}
 		app.SetStoreLoader(upgradetypes.UpgradeStoreLoader(upgradeInfo.Height, &storeUpgrades))
 	}
