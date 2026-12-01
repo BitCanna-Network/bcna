@@ -177,7 +177,7 @@ func initTestnetFiles(
 	appConfig := srvconfig.DefaultConfig()
 	appConfig.MinGasPrices = args.minGasPrices
 	appConfig.API.Enable = false
-	appConfig.MinGasPrices = "0.0001" + sdk.DefaultBondDenom
+	appConfig.BaseConfig.MinGasPrices = "0.0001" + sdk.DefaultBondDenom
 	appConfig.Telemetry.EnableHostnameLabel = false
 	appConfig.Telemetry.Enabled = false
 	appConfig.Telemetry.PrometheusRetentionTime = 0
@@ -448,7 +448,7 @@ func collectGenFiles(
 		nodeConfig.P2P.AllowDuplicateIP = true
 		nodeConfig.P2P.ListenAddress = "tcp://0.0.0.0:" + strconv.Itoa(26656-3*i)
 		nodeConfig.RPC.ListenAddress = "tcp://127.0.0.1:" + args.ports[i]
-		nodeConfig.ProxyApp = "tcp://127.0.0.1:" + strconv.Itoa(26658-3*i)
+		nodeConfig.BaseConfig.ProxyApp = "tcp://127.0.0.1:" + strconv.Itoa(26658-3*i)
 		nodeConfig.Instrumentation.PrometheusListenAddr = ":" + strconv.Itoa(26660+i)
 		nodeConfig.Instrumentation.Prometheus = true
 		cmtconfig.WriteConfigFile(filepath.Join(nodeConfig.RootDir, "config", "config.toml"), nodeConfig)
@@ -460,7 +460,8 @@ func collectGenFiles(
 		genFile := nodeConfig.GenesisFile()
 
 		// overwrite each validator's genesis file to have a canonical genesis time
-		if err := genutil.ExportGenesisFileWithTime(genFile, chainID, nil, appState, genTime); err != nil {
+		exportGenesis := genutiltypes.NewAppGenesisWithVersion(chainID, appState)
+		if err := genutil.ExportGenesisFileWithTime(genFile, exportGenesis, genTime); err != nil {
 			return err
 		}
 	}
@@ -468,7 +469,7 @@ func collectGenFiles(
 	return nil
 }
 
-func copyFile(src, dstDir string) (bytesCopied int64, err error) {
+func copyFile(src, dstDir string) (int64, error) {
 	// Extract the file name from the source path
 	fileName := filepath.Base(src)
 
@@ -480,25 +481,17 @@ func copyFile(src, dstDir string) (bytesCopied int64, err error) {
 	if err != nil {
 		return 0, err
 	}
-	defer func() {
-		if closeErr := sourceFile.Close(); err == nil {
-			err = closeErr
-		}
-	}()
+	defer sourceFile.Close()
 
 	// Create the destination file
 	destinationFile, err := os.Create(dst)
 	if err != nil {
 		return 0, err
 	}
-	defer func() {
-		if closeErr := destinationFile.Close(); err == nil {
-			err = closeErr
-		}
-	}()
+	defer destinationFile.Close()
 
 	// Copy content from the source file to the destination file
-	bytesCopied, err = io.Copy(destinationFile, sourceFile)
+	bytesCopied, err := io.Copy(destinationFile, sourceFile)
 	if err != nil {
 		return 0, err
 	}
@@ -538,7 +531,7 @@ func isSubDir(src, dstDir string) (bool, error) {
 // generateRandomString generates a random string of the specified length.
 func generateRandomString(length int) string {
 	const charset = "abcdefghijklmnopqrstuvwxyz0123456789"
-	seededRand := rand.New(rand.NewSource(time.Now().UnixNano()))
+	var seededRand *rand.Rand = rand.New(rand.NewSource(time.Now().UnixNano()))
 
 	b := make([]byte, length)
 	for i := range b {
