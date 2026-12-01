@@ -25,7 +25,7 @@ jobs:
         uses: docker/setup-buildx-action@v4
       - name: Copy Binary
         env:
-          GO_VERSION: "1.26.7"
+          GO_VERSION: "1.26.11"
         run: |
           make GO_VERSION="$GO_VERSION" build-reproducible-all
       - name: List files
