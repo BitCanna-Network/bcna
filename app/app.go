@@ -185,6 +185,8 @@ func New(
 	}
 
 	/****  Module Options ****/
+	// Call the upgrade
+	app.RegisterUpgradeHandlers()
 
 	// create the simulation manager and define the order of the modules for deterministic simulations
 	overrideModules := map[string]module.AppModuleSimulation{
