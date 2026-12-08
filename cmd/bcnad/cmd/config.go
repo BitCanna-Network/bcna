@@ -13,8 +13,6 @@ func initCometBFTConfig() *cmtcfg.Config {
 	// these values put a higher strain on node memory
 	// cfg.P2P.MaxNumInboundPeers = 100
 	// cfg.P2P.MaxNumOutboundPeers = 40
-	cfg.Mempool.MaxTxBytes = 524288
-	cfg.Mempool.MaxTxsBytes = 268435456
 
 	return cfg
 }
@@ -42,9 +40,7 @@ func initAppConfig() (string, interface{}) {
 	//   own app.toml to override, or use this default value.
 	//
 	// In tests, we set the min gas prices to 0.
-	srvCfg.MinGasPrices = "0.001ubcna"
-	srvCfg.GRPCWeb.Enable = false
-	srvCfg.Mempool.MaxTxs = 5000
+	// srvCfg.MinGasPrices = "0stake"
 
 	customAppConfig := CustomAppConfig{
 		Config: *srvCfg,

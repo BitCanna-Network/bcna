@@ -5,7 +5,7 @@ import sdk "github.com/cosmos/cosmos-sdk/types"
 func init() {
 	// Set bond denom
 
-	sdk.DefaultBondDenom = "bcna"
+	sdk.DefaultBondDenom = "stake"
 
 	// Set address prefixes
 	accountPubKeyPrefix := AccountAddressPrefix + "pub"
