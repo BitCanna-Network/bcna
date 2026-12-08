@@ -20,9 +20,9 @@ require (
 	cosmossdk.io/log/v2 v2.1.0
 	cosmossdk.io/math v1.5.3
 	cosmossdk.io/tools/confix v0.2.0-rc.4
-	github.com/cometbft/cometbft v0.40.0
+	github.com/cometbft/cometbft v0.40.1
 	github.com/cosmos/cosmos-db v1.1.3
-	github.com/cosmos/cosmos-sdk v0.55.1
+	github.com/cosmos/cosmos-sdk v0.55.2
 	github.com/cosmos/cosmos-sdk/store/v2 v2.0.0
 	github.com/cosmos/ibc-go/v11 v11.2.0
 	github.com/gorilla/mux v1.8.1

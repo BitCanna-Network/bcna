@@ -31,7 +31,7 @@ func (app App) RegisterUpgradeHandlers() {
 		app.UpgradeKeeper.SetUpgradeHandler(
 			name,
 			func(ctx context.Context, _ upgradetypes.Plan, fromVM module.VersionMap) (module.VersionMap, error) {
-				sdk.UnwrapSDKContext(ctx).Logger().Debug("this is a debug level message to test that verbose logging mode has properly been enabled during a chain upgrade")
+				sdk.UnwrapSDKContext(ctx).Logger().Debug("Starting migrations for upgrade")
 				return app.ModuleManager.RunMigrations(ctx, app.Configurator(), fromVM)
 			},
 		)
